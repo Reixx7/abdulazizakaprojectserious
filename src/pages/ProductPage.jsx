@@ -59,7 +59,7 @@ export default function ProductPage() {
         <div className="text-center">
           <p className={`text-xl mb-4 ${darkMode ? 'text-white' : 'text-black'}`}>Продукт не найден</p>
           <p className={`text-gray-500 mb-4 ${darkMode ? 'text-gray-400' : ''}`}>ID: {id}</p>
-          <Link to="/" className="text-blue-600 hover:underline">
+          <Link to="/productsmain" className="text-blue-600 hover:underline">
             Вернуться на главную
           </Link>
         </div>

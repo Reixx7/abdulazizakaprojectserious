@@ -170,10 +170,12 @@ ${formData.comment || 'Нет комментариев'}
       <header className={`${darkMode ? 'text-white' : 'text-black'}   border-b relative top-0 z-50 transition-colors`}>
        <div className=" absolute  container z-55 mx-auto  px-8 py-3 flex items-center gap-30">
                  <nav className="hidden md:flex items-center ml-90 space-x-6 text-sm ">
-                   <a href="#" className="hover:text-gray-300 transition">ОБУВЬ</a>
-                   <a href="#" className="hover:text-gray-300 transition">SALE</a>
-                   <a href="#" className="hover:text-gray-300 transition">NEW</a>
-                   <a href="#" className="hover:text-gray-300 transition">АКСЕССУАРЫ</a>
+                  <Link to="/"><a className="hover:text-gray-300 transition">ГЛАВНАЯ</a></Link>
+                             <Link to="/productsmain"><a className="hover:text-gray-300 transition">ОБУВЬ</a></Link>
+                             <Link to="/about"><a className="hover:text-gray-300 transition">О НАС</a></Link>
+                             
+                               <Link to="/journal"><a className="hover:text-gray-300 transition">ЖУРНАЛ</a></Link>
+                                <Link to="/clientsask"><a className="hover:text-gray-300 transition">ВОПРОСЫ</a></Link>
                  </nav>
                  
                  <div className="text-xl md:text-2xl font-bold tracking-wider flex-1 text-center">DEALER</div>

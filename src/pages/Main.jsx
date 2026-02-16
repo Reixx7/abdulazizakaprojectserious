@@ -199,9 +199,11 @@ const yeezyProducts = [
           <nav className="hidden md:flex items-center ml-90 space-x-6 text-sm ">
              <Link to="/"><a className="hover:text-gray-300 transition">ГЛАВНАЯ</a></Link>
            <Link to="/productsmain"><a className="hover:text-gray-300 transition">ОБУВЬ</a></Link>
-           
-            <a href="#" className="hover:text-gray-300 transition">NEW</a>
-            <a href="#" className="hover:text-gray-300 transition">АКСЕССУАРЫ</a>
+           <Link to="/about"><a className="hover:text-gray-300 transition">О НАС</a></Link>
+            <Link to="/konserj"><a className="hover:text-gray-300 transition">КОНСЬЕРЖ</a></Link>
+            <Link to="/konsignation"><a className="hover:text-gray-300 transition">КОНСИГНАЦИЯ</a></Link>
+             <Link to="/journal"><a className="hover:text-gray-300 transition">ЖУРНАЛ</a></Link>
+              <Link to="/clientsask"><a className="hover:text-gray-300 transition">ВОПРОСЫ</a></Link>
           </nav>
           
           <div className="text-xl md:text-2xl font-bold tracking-wider flex-1 text-center">DEALER</div>
@@ -209,7 +211,19 @@ const yeezyProducts = [
           <div className="flex items-center space-x-4 md:space-x-5 flex-1 justify-end">
             <Search className="w-5 h-5 cursor-pointer hover:text-gray-300 transition" />
             <Heart className="w-5 h-5 cursor-pointer hover:text-gray-300 transition hidden md:block" />
-            <ShoppingCart className="w-5 h-5 cursor-pointer hover:text-gray-300 transition" />
+           <Link to="/cart" className="relative">
+                    <ShoppingCart className="w-5 h-5 cursor-pointer hover:text-gray-300 transition" />
+                    {/* Показываем количество товаров */}
+                    {(() => {
+                      const cart = JSON.parse(localStorage.getItem('cart')) || []
+                      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0)
+                      return totalItems > 0 && (
+                        <span className="absolute -top-2 -right-2 bg-red-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+                          {totalItems}
+                        </span>
+                      )
+                    })()}
+                  </Link>
             <User className="w-5 h-5 cursor-pointer hover:text-gray-300 transition hidden md:block" />
             <button 
               onClick={() => setDarkMode(!darkMode)}
@@ -443,38 +457,8 @@ const yeezyProducts = [
         </div>
       </section>
 
-      {/* Продай свою пару вместе с нами */}
-      <section className="container mx-auto px-4 py-12">
-        <div className={`${darkMode ? 'bg-gray-800' : 'bg-gray-100'} rounded-3xl p-8 md:p-12`}>
-          <div className="max-w-3xl">
-            <h2 className={`text-2xl md:text-4xl font-bold mb-4 ${darkMode ? 'text-white' : 'text-gray-900'}`}>
-              Продай свою пару<br/>вместе с нами
-            </h2>
-            <p className={`text-sm md:text-base ${darkMode ? 'text-gray-400' : 'text-gray-600'} mb-6`}>
-              Отправьте нам фотографии, и вы получите быструю оценку и лучшую цену за вашу обувь.
-            </p>
-            <div className="flex gap-4">
-              <button className="bg-gray-900 text-white px-6 py-3 rounded-full font-medium hover:bg-gray-800 transition">
-                Узнать больше
-              </button>
-              <button className={`${darkMode ? 'bg-gray-700 text-white' : 'bg-white text-gray-900'} px-6 py-3 rounded-full font-medium border ${darkMode ? 'border-gray-600' : 'border-gray-300'} hover:bg-gray-50 transition`}>
-                Продать
-              </button>
-            </div>
-          </div>
-          <div className="mt-8 grid grid-cols-2 md:grid-cols-5 gap-4">
-            {products.slice(0, 5).map((product, idx) => (
-              <div key={idx} className="aspect-square rounded-xl overflow-hidden">
-                <img 
-                  src={product.image}
-                  alt={product.name}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      
+     
 
       {/* Скидка 7% */}
       <section className="container mx-auto px-4 py-12">

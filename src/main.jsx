@@ -15,6 +15,11 @@ import Home from './pages/Home.jsx';
 import Cart from './pages/Cart.jsx';
 import Checkout from './pages/Checkout.jsx';
 import ShoeStore from './pages/Main.jsx';
+import DealerClientServiceWithHero from './pages/HistoryOfBrand.jsx';
+import Konserj from './pages/Konserj.jsx';
+import Konsignation from './pages/Konsignation.jsx';
+import DealerPage from './pages/About.jsx';
+import BrandStories from './pages/BrandStories.jsx';
 
 const router = createBrowserRouter([
   {
@@ -37,20 +42,41 @@ const router = createBrowserRouter([
    },{
     path: "/checkout", // ← ДОБАВЬТЕ ЭТОТ РОУТ
     element: <Checkout />,
+  },{
+    path: "/clientsask",
+    element: <DealerClientServiceWithHero />,
+    
+  },{
+    path: "/konserj",
+    element: <Konserj />,
+    
+  },{
+    path: "/konsignation",
+    element: <Konsignation />,
+    
+  },{
+    path: "/about",
+    element: <DealerPage />,
+    
+  },{
+    path: "/journal",
+    element: <BrandStories />,
+    
   },
-  // {
-  //   path: "/yeezystory",
-  //   element: <YeezyBrandPage/>,
-  // }, {
-  //   path: "/nikestory",
-  //   element: <NikeBrandPage/>,
-  // }, {
-  //   path: "/adidasstory",
-  //   element: <AdidasBrandPage/>,
-  // }, {
-  //   path: "/offwhitestory",
-  //   element: <OffWhiteBrandPage/>,
-  // },
+
+  {
+    path: "/yeezy",
+    element: <YeezyBrandPage/>,
+  }, {
+    path: "/nike",
+    element: <NikeBrandPage/>,
+  }, {
+    path: "/adidas",
+    element: <AdidasBrandPage/>,
+  }, {
+    path: "/off-white",
+    element: <OffWhiteBrandPage/>,
+  },
 ]);
 createRoot(document.getElementById('root')).render(
   <StrictMode>
